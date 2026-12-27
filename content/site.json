@@ -1,7 +1,7 @@
 {
   "name": "Habiba's Best of the Best",
   "shortName": "Habiba's",
-  "url": "",
+  "url": "https://anzumr.github.io/habibas-food-truck/",
   "description": "Halal chicken, lamb and falafel over rice from two big red trucks in Queens: Steinway St in Astoria and Queens Blvd in Sunnyside. Open every day, 11 am to 4 am.",
   "locations": [
     { "id": "steinway", "signs": ["Steinway St", "Broadway"], "street": "31-80 Steinway St", "city": "Astoria", "state": "NY", "zip": "11103", "subway": "Steinway St, M and R trains" },
