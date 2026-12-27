@@ -1,0 +1,31 @@
+{
+  "name": "Habiba's Best of the Best",
+  "shortName": "Habiba's",
+  "url": "",
+  "description": "Halal chicken, lamb and falafel over rice from two big red trucks in Queens: Steinway St in Astoria and Queens Blvd in Sunnyside. Open every day, 11 am to 4 am.",
+  "locations": [
+    { "id": "steinway", "signs": ["Steinway St", "Broadway"], "street": "31-80 Steinway St", "city": "Astoria", "state": "NY", "zip": "11103", "subway": "Steinway St, M and R trains" },
+    { "id": "sunnyside", "signs": ["Queens Blvd", "46 St"], "street": "46-01 Queens Blvd", "city": "Sunnyside", "state": "NY", "zip": "11104", "subway": "46 St–Bliss St, 7 train" }
+  ],
+  "phone": "+19173914145",
+  "hours": { "timezone": "America/New_York", "open": "11:00", "close": "04:00" },
+  "payment": ["Cash", "Credit Card"],
+  "order": [
+    { "name": "Uber Eats", "url": "https://www.ubereats.com/store/habiba-best-of-the-best-food-truck/BhZBdvvsQBuOgriJSiUWfA" },
+    { "name": "DoorDash", "url": "https://www.doordash.com/en/city/long-island-city-ny/b/habiba-best-of-the-best-food-truck-25306927/" },
+    { "name": "Toast", "url": "https://toast.app/r/habiba-food-truck-31-80-steinway-street/order/r-5f43e3f1-eae8-40fc-9851-0045bb2d27a3" }
+  ],
+  "social": { "Instagram": "https://www.instagram.com/habiba.food.truck/", "Facebook": "https://www.facebook.com/Habiba.BandB" },
+  "rating": { "score": 4.8, "count": "2,000+", "source": "Uber Eats", "asOf": "2026-12-27" },
+  "ticker": ["The best chicken over rice", "Open till 4 am", "Lamb gyro", "31-80 Steinway St", "Falafel", "46-01 Queens Blvd", "Halal"],
+  "menu": [
+    { "id": "rice", "title": "Rice platters", "photo": "rice", "alt": "Chicken over yellow rice with white and green sauce, salad and a falafel", "items": [
+      ["Chicken over rice", 11], ["Lamb over rice", 12], ["Mix over rice", 12], ["Falafel over rice", 10], ["Chicken seekh kabab over rice", 12], ["Fish over rice", 12] ] },
+    { "id": "gyros", "title": "Gyros", "photo": "gyro", "alt": "Falafel gyro in warm pita with white and hot sauce", "items": [
+      ["Chicken gyro", 9], ["Lamb gyro", 10], ["Mix gyro", 10], ["Falafel gyro", 9] ] },
+    { "id": "salads", "title": "Salads", "photo": "salad", "alt": "Chicken over salad with falafel, fries, tomato and sauce", "items": [
+      ["Chicken over salad", 11], ["Lamb over salad", 12], ["Mix over salad", 12] ] },
+    { "id": "sides", "title": "Sides", "items": [ ["French fries", 5], ["Extra meat", 2], ["Pita", 1] ] },
+    { "id": "drinks", "title": "Drinks", "items": [ ["Soda or water", 1.5], ["Snapple, Gatorade or soda bottle", 3] ] }
+  ]
+}

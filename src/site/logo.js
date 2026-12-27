@@ -1,0 +1,6 @@
+/** Flat version of the 3D lettering, from the same strokes. */
+import { STROKES, SWOOSH } from '../sauce.js';
+const line = (p) => 'M' + p.filter((_, i) => i % 3 === 0 || i === p.length - 1).map(([x, y]) => `${Math.round(x)} ${Math.round(y)}`).join('L');
+const LETTERS = STROKES.map((s) => line(s.pts)).join(''), SW = line(SWOOSH);
+export const logo = (cls = 'logo') => `<svg class="${cls}" viewBox="-52 -240 810 330" role="img" aria-label="Habiba's"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${LETTERS}" stroke="#2b0610" stroke-width="62"/><path d="${SW}" stroke="#0b3a2a" stroke-width="27"/><path d="${LETTERS}" stroke="#fff3dd" stroke-width="51"/><path d="${LETTERS}" stroke="#d30a18" stroke-width="35"/><path d="${SW}" stroke="#35c27d" stroke-width="17"/></g></svg>`;
+export const favicon = () => { const H = STROKES.slice(0, 3).map((s) => line(s.pts)).join(''); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-75 -245 290 290"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${H}" stroke="#2b0610" stroke-width="74"/><path d="${H}" stroke="#fff3dd" stroke-width="62"/><path d="${H}" stroke="#d30a18" stroke-width="42"/></g></svg>`; };

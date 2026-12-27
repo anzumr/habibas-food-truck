@@ -1,0 +1,21 @@
+{
+  "name": "habibas-food-truck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs --site",
+    "demo": "node tools/build.mjs",
+    "test": "node --test \"test/*.test.js\"",
+    "audit": "for k in start a11y sauce demo fallback; do node tools/audit.mjs $k || exit 1; done",
+    "serve": "node tools/serve.mjs 8080",
+    "opening": "node tools/opening.mjs tall && node tools/opening.mjs wide && node tools/opening.mjs mid"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.25.0",
+    "three": "^0.188.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

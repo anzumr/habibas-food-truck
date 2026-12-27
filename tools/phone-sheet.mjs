@@ -1,0 +1,10 @@
+// Eight phone screenshots of the hosted build, saved as m1..m8.png: node tools/phone-sheet.mjs <outdir>
+import { chromium } from './browser.mjs';
+import { serve } from './serve.mjs';
+const d = process.argv[2], s = await serve(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const c = await b.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const open = async () => { const p = await c.newPage(); p.on('pageerror', (e) => console.log('ERR', e.message)); await p.goto(s.url); await p.waitForLoadState('load'); await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelectorAll('img').forEach((i) => (i.loading = 'eager')); }); return p; };
+const to = async (p, q, o = 0) => { await p.evaluate(([q, o]) => scrollTo(0, document.querySelector(q).getBoundingClientRect().top + scrollY - 61 + o), [q, o]); await p.waitForTimeout(600); }, snap = (p, n) => p.screenshot({ path: `${d}/m${n}.png` });
+const film = async () => { const p = await open(); await p.click('[data-play]'); for (const [n, t] of [[1, 3.1], [2, 12.6]]) { await p.evaluate((t) => new Promise((f) => { const v = document.querySelector('video'); v.onseeked = () => setTimeout(f, 60); v.currentTime = t; }), t); await snap(p, n); } await p.close(); };
+const page = async () => { const p = await open(); await to(p, '.led'); await snap(p, 3); await to(p, '.g-gyros', -30); await snap(p, 4); await to(p, '#sauce'); await p.waitForSelector('.sauce.ready', { timeout: 60000 }); await p.evaluate(() => { __sauce.manual(); document.querySelector('[data-pour]').click(); for (let i = 0; i < 60; i++) __sauce.step(1 / 22); }); await snap(p, 5); await to(p, '#find', 60); await snap(p, 6); await to(p, '#order', -30); await snap(p, 7); await p.evaluate(() => scrollTo(0, 1e6)); await p.waitForTimeout(500); await snap(p, 8); await p.close(); };
+await Promise.all([film(), page()]); await b.close(); s.close();
