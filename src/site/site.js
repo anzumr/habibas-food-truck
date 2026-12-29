@@ -1,15 +1,13 @@
 import { startHero } from '../hero.js';
+import { startSauceBar } from '../sauce-bar.js';
 import { status } from './hours.js';
 const $ = (s, r = document) => r.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 const hero = $('.hero'); startHero(hero);
 
-// The 3D sauce scene is the only heavy script, so it waits until it is nearly on screen.
+// The sauce pictures are fetched a little before that section scrolls into view
 const sauce = $('[data-sauce]');
-new IntersectionObserver(([e], io) => {
-  if (!e.isIntersecting) return; io.disconnect();
-  import('../sauce-bar.js').then((m) => m.startSauceBar(sauce)).catch((err) => { console.warn('Sauce scene unavailable:', err); sauce.classList.add('flat'); $('.say p', sauce).textContent = 'White, red or green, you pick.'; });
-}, { rootMargin: '700px 0px' }).observe(sauce);
+new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); startSauceBar(sauce); } }, { rootMargin: '1200px 0px' }).observe(sauce);
 
 // Open or closed, by the truck's clock rather than the visitor's
 const h = $('[data-hours]'), tell = () => { h.textContent = status(JSON.parse(h.dataset.spec)).label; }; tell(); setInterval(tell, 60e3);

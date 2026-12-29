@@ -83,10 +83,13 @@ a { color: inherit; }
 
 /* ── Green sauce ── */
 .sauce { position: relative; z-index: 2; background: var(--sauce); min-height: min(860px, 100svh); }
-.sauce .plate { position: absolute; inset: 0; }
-.sauce canvas { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .4s; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.sauce.ready canvas { opacity: 1; }
-.sauce.pouring canvas { cursor: grabbing; }
+.sauce .plate { position: absolute; inset: 0; overflow: hidden; }
+.plate::before { content: ''; position: absolute; inset: auto 0 0; height: calc(86% * .434); background: #d9ebf5; }
+.stage { position: absolute; bottom: 0; left: 66%; height: 86%; aspect-ratio: 1400 / 1030; transform: translateX(-50%); }
+.stage > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.stage canvas { touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.sauce.ready .stage img { visibility: hidden; }
+.sauce.pouring .stage canvas { cursor: grabbing; }
 .say { position: relative; z-index: 1; width: min(470px, 36vw); margin-left: max(var(--gut), (100vw - 1240px) / 2); padding-top: clamp(64px, 11vh, 130px); pointer-events: none; }
 .say > * { pointer-events: auto; }
 .say h2 { font: 400 clamp(3.4rem, 7.2vw, 6.6rem)/.86 Lalezar, sans-serif; text-wrap: balance; }
@@ -101,8 +104,6 @@ a { color: inherit; }
 .say input:focus-visible + span { outline: 4px solid var(--ink); outline-offset: 3px; }
 .drips { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: clamp(70px, 10vw, 150px); fill: var(--sauce); filter: drop-shadow(0 5px 0 var(--sauce-deep)); pointer-events: none; }
 @media (min-width: 861px) and (max-width: 1080px) { .rest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.sauce.flat { min-height: 0; padding-bottom: 60px; }
-.sauce.flat .plate, .sauce.flat fieldset, .sauce.flat .acts { display: none; }
 
 /* ── Find us ── */
 .find { position: relative; overflow: hidden; color: var(--cream); padding-top: clamp(140px, 15vw, 220px); background: linear-gradient(#12306e, #1d4794 56%, #3d74c6 72%, #a9b6d8 80%, #f5bfa4 87%, #ffab6e 94%); }
@@ -143,7 +144,7 @@ footer a { padding: 8px 0; text-underline-offset: 4px; }
   .rest { grid-template-columns: 1fr; gap: 40px; margin-top: 0; } .g-sides h3, .g-drinks h3 { min-height: 0; }
   .sauce { min-height: 0; display: flex; flex-direction: column; } .say { display: contents; }
   .say h2 { font-size: clamp(3.2rem, 15.5vw, 5.4rem); margin: 44px var(--gut) 0; } .say p { max-width: none; margin: 12px var(--gut) 0; font-size: 1.1rem; }
-  .sauce .plate { position: relative; order: 1; height: calc(min(104vw, 62svh) + 150px); margin-top: -10px; }
+  .sauce .plate { --sh: min(104vw, 62svh); position: relative; order: 1; height: calc(var(--sh) + 150px); margin-top: 10px; } .plate::before { height: auto; top: calc(var(--sh) * .566); } .stage { top: 0; bottom: auto; left: 50%; height: var(--sh); }
   .say fieldset, .say .acts { order: 2; position: relative; z-index: 1; margin: 0 var(--gut); } .say fieldset { margin-top: -140px; flex-wrap: wrap; } .say .acts { margin-block: 14px 30px; }
   .say fieldset { gap: 8px; } .say label span { background: rgba(255,246,230,.7); padding: 4px 13px 2px 6px; gap: 7px; font-size: 1rem; }
   .spots, .deal { grid-template-columns: 1fr; } .spot { padding-left: 50px; } .sign { margin-left: -50px; font-size: clamp(2rem, 10vw, 3.4rem); }
@@ -152,4 +153,4 @@ footer a { padding: 8px 0; text-underline-offset: 4px; }
 }
 @media (max-width: 480px) { .bar nav a:nth-child(3) { display: none; } .hero-go { left: 14px; gap: 8px; } .hero-go .btn { min-height: 48px; font-size: 1.22rem; padding-inline: 15px; } .controls { right: 14px; } .controls [data-replay] { display: none; } .acts .btn { padding-inline: 18px; } .order .acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 8px; } .order .acts .btn { padding-inline: 4px; font-size: 1.22rem; } }
 @media (max-height: 460px) { .hero-go .btn { min-height: 44px; font-size: 1.15rem; padding-inline: 16px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar, .btn, .hero-copy, .hero-copy *, .sauce canvas { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar, .btn, .hero-copy, .hero-copy * { animation: none !important; transition: none !important; } }

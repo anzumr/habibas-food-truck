@@ -74,7 +74,7 @@ ${head}
     </fieldset>
     <div class="acts"><button type="button" class="btn" data-pour>Pour it for me</button><button type="button" class="btn ghost" data-clean>New plate</button></div>
   </div>
-  <div class="plate"><canvas role="img" aria-label="A platter of chicken over rice on the truck's counter. He leans over it, watching the sauce bottle."></canvas></div>
+  <div class="plate"><div class="stage"><img src="${a('sauce/base.webp')}" alt="He leans over a platter of chicken over rice on the truck's counter, waiting for the sauce." width="1400" height="1030" loading="lazy" decoding="async"><canvas aria-hidden="true" data-base="${a('sauce/base.webp')}" data-looks="${a('sauce/looks.webp')}" data-front="${a('sauce/front.webp')}" data-bottles="${a('sauce/bottles.webp')}"></canvas></div></div>
   <svg class="drips" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="${dripPath()}"/></svg>
 </section>
 <section class="find" id="find" aria-labelledby="find-h">

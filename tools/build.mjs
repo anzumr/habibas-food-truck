@@ -10,7 +10,7 @@ import { page } from '../src/site/page.js';
 import { favicon } from '../src/site/logo.js';
 import { bootScript } from '../src/site/boot.js';
 const root = new URL('..', import.meta.url).pathname, site = root + 'dist/site/', content = JSON.parse(readFileSync(root + 'content/site.json', 'utf8'));
-const FILES = { 'favicon.svg': null, 'img/stand.webp': 1, 'img/run.webp': 1, 'img/truck.webp': 1, 'img/ball.webp': 1, 'photos/rice.webp': 1, 'photos/gyro.webp': 1, 'photos/salad.webp': 1, 'lalezar-latin.woff2': 1, 'lalezar-arabic.woff2': 1, 'overpass-latin.woff2': 1 };
+const FILES = { 'favicon.svg': null, 'img/stand.webp': 1, 'img/run.webp': 1, 'img/truck.webp': 1, 'img/ball.webp': 1, 'sauce/base.webp': 1, 'sauce/looks.webp': 1, 'sauce/front.webp': 1, 'sauce/bottles.webp': 1, 'photos/rice.webp': 1, 'photos/gyro.webp': 1, 'photos/salad.webp': 1, 'lalezar-latin.woff2': 1, 'lalezar-arabic.woff2': 1, 'overpass-latin.woff2': 1 };
 const KINDS = ['wide', 'mid', 'tall'].filter((k) => existsSync(`${root}assets/video/${k}-end.jpg`)); if (!KINDS.length) throw new Error('No opening videos. Run: node tools/opening.mjs wide (and tall, mid)');
 for (const k of KINDS) for (const f of ['story.mp4', 'tail.mp4', 'start.jpg', 'end.jpg']) FILES[`video/${k}-${f}`] = 1;
 const TYPE = { '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };

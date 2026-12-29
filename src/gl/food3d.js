@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TAU, clamp, hash, lerp } from '../util.js';
+import { foodHeight, mound } from '../food-shape.js';
 import { blend, cap, ell, sculpt, smin } from './sdf.js';
 import { phys } from './hero.js';
 import { tex } from './tex.js';
@@ -21,9 +22,6 @@ const inst = (geo, mat, list, colors) => {
 export const sauceMat = (color) => phys({ color, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08, sheen: 0.2 });
 export const GREEN = '#35c27d', WHITE = '#fff6e6', REDS = '#c9101c';
 
-const mound = (x, z) => 0.05 + 0.3 * Math.exp(-(((x - 0.05) / 0.42) ** 2) - (z / 0.4) ** 2);
-/** Height of the food at a point on the plate, for laying sauce. */
-export const foodHeight = (x, z) => 0.15 + mound(x + 0.14, z) * 1.02 + (x > 0.1 ? 0.02 : 0);
 /** The oval plate. setSauce(0..1) runs the squirt. Origin sits at the plate's underside. */
 export function makePlatter() {
   const g = new T.Group();
@@ -48,7 +46,7 @@ export function makePlatter() {
   food.add(inst(lump(2, 2, 0.2), phys({ roughness: 0.42, clearcoat: 0.45, clearcoatRoughness: 0.35 }), ch, ['#c8763a', '#dd9650', '#a9582a', '#e6ab66', '#8a431d', '#cf8342']));
   // Falafel
   const ff = lump(7, 4, 0.045), fp = ff.attributes.position; for (let i = 0; i < fp.count; i++) { const k = 1 + 0.05 * (hash(Math.round(fp.getX(i) * 40) * 7 + Math.round(fp.getY(i) * 40) * 13 + Math.round(fp.getZ(i) * 40)) - 0.5); fp.setXYZ(i, fp.getX(i) * k, fp.getY(i) * k, fp.getZ(i) * k); } ff.computeVertexNormals();
-  food.add(inst(ff, phys({ roughness: 0.75 }), [[-0.32, 0.17, 0.52], [-0.12, 0.16, 0.58], [-0.23, 0.29, 0.47]].map((p, i) => ({ p, r: [i, i * 2, 0], s: [0.115, 0.095, 0.115] })), ['#7a441d', '#6a3816', '#86502a']));
+  const fal = inst(ff, phys({ roughness: 0.75 }), [[-0.32, 0.17, 0.52], [-0.12, 0.16, 0.58], [-0.23, 0.29, 0.47]].map((p, i) => ({ p, r: [i, i * 2, 0], s: [0.115, 0.095, 0.115] })), ['#7a441d', '#6a3816', '#86502a']); fal.name = 'falafel'; food.add(fal);
   // Sauces, laid along the food's own height
   const hgt = foodHeight;
   const drizzle = (n, z0, amp, col, r, seed) => {

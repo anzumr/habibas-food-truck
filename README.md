@@ -23,9 +23,10 @@ If a test fails, nothing is published and the old version stays up.
 - `src/story.js`: the choreography, a pure function of time. `BEAT` retimes it; `LOOP` is the part that repeats afterwards.
 - `npm run opening`: re-render after changing the scene (about 15 minutes). Three framings: wide, tall (phones), mid (tablets).
 - `src/site/boot.js`: inlined in the page; picks the framing and presses play. `src/hero.js`: loop, controls, fallbacks.
-- If video cannot play, `src/hero-live.js` renders the same scene live. If that fails too, the finished picture stays up.
+- If video cannot play, the finished picture is shown. `src/hero-live.js` renders the scene live, for making the videos only.
 
-**Other code**: `src/site/` page, styles, behaviour, opening hours, logo. `src/sauce-bar.js` pour-your-own-sauce scene.
+**Other code**: `src/site/` page, styles, behaviour, opening hours, logo. `src/sauce-bar.js` pour-your-own-sauce: pre-rendered
+pictures (`npm run sauce-art`) with the sauce drawn live in 2D. No 3D code is sent to visitors.
 `tools/renders.mjs` re-renders the still artwork. `tools/shots.mjs`, `phone.mjs`, `frames.mjs`: look at it.
 
 Fonts: Lalezar and Overpass, SIL Open Font License. 3D: three.js, MIT.

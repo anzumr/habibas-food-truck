@@ -6,9 +6,10 @@
     "build": "node tools/build.mjs --site",
     "demo": "node tools/build.mjs",
     "test": "node --test \"test/*.test.js\"",
-    "audit": "for k in start a11y sauce demo fallback; do node tools/audit.mjs $k || exit 1; done",
+    "audit": "for k in start speed a11y sauce demo fallback; do node tools/audit.mjs $k || exit 1; done",
     "serve": "node tools/serve.mjs 8080",
-    "opening": "node tools/opening.mjs tall && node tools/opening.mjs wide && node tools/opening.mjs mid"
+    "opening": "node tools/opening.mjs tall && node tools/opening.mjs wide && node tools/opening.mjs mid",
+    "sauce-art": "node tools/sauce-art.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
